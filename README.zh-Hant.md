@@ -1,6 +1,6 @@
 # js-opencc
 
-> 純 JavaScript 的中文簡繁轉換：直接追 OpenCC 官方詞典，人名與術語可硬鎖定不被轉換。
+> 純 JavaScript 簡繁轉換。用保護詞典鎖定小說人名、指定術語譯法，其餘正文照常轉換。
 
 [![npm version](https://img.shields.io/npm/v/js-opencc.svg)](https://www.npmjs.com/package/js-opencc) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
@@ -13,17 +13,20 @@ npm install js-opencc
 ```typescript
 import { createConverter } from "js-opencc";
 
-const convert = await createConverter({ from: "cn", to: "twp" });
-convert("出租车司机用鼠标打开视频"); // 計程車司機用滑鼠開啟影片
+const convert = await createConverter({ from: "cn", to: "twp" }, [
+  ["宁小雨", "宁小雨"],       // 保留角色名的原字形
+  ["路由器", "數據分流器"],   // 指定整條術語的譯法
+]);
+convert("宁小雨发现了路由器"); // 宁小雨發現了數據分流器
 ```
 
 ## ✨ 特性
 
 - **純 JavaScript** —— 無需編譯，瀏覽器 / Node.js / Deno 通用，零執行時相依
-- **`protectedDict` 硬保護字典** —— PUA 佔位符機制鎖定，不依賴資料巧合
+- **人名與術語保護** —— `protectedDict` 在原文中比對詞條，正文轉換完成後再放回指定寫法。上例中的「发现」正常轉為「發現」，術語中的「數據」也保留了指定字形。
 - **直接同步 OpenCC 官方字典** —— 上游漂移會中止同步，不靜默產出錯誤結果
 - **對齊 OpenCC 官方用例** —— 19 個 config、583 條期望全量比對，隨字典同步重新整理
-- **按方向載入** —— 繁→簡只拉 0.11 MB，不是整包 1.35 MB
+- **按方向載入** —— ESM 主入口只載入目前轉換方向需要的詞典。
 - **TypeScript 原生支援 · UMD + ESM** —— 完整型別定義，CDN 與現代模組系統通用
 
 ## 支援的地區代碼
@@ -125,7 +128,7 @@ keep("头发和发现"); // 头发和發現 —— 只有「发现」被轉了
 - 同一個鍵有多條規則：後寫覆蓋前寫
 - 規則裡的 **PUA 字元** U+E000..U+F8FF（內部佔位符段）會被靜默剝掉，剝完為空的條目整條跳過。規則來自終端使用者（貼上 / 匯入 / localStorage 裡的歷史資料）時不必自己先洗
 
-### 使用工具匯出的保護詞典
+### v1.4.7 開發版：在小說處理和簡繁轉換工具中重複使用規則
 
 小說處理和簡繁轉換工具匯出的 TXT 每行儲存一條規則，定位字元右側是完整譯名。用 `parseProtectedDict` 讀取這類檔案，英文譯名中的空格會保留。讀取 OpenCC 上游詞典時用 `parseOpenCCDict`，它按空白分隔候選詞並取第一項。
 
@@ -136,6 +139,8 @@ const rules = parseProtectedDict("纽约\tNew York\n宁小雨\t宁小雨");
 const convert = await createConverter({ from: "cn", to: "tw" }, rules);
 convert("宁小雨发现纽约"); // 宁小雨發現New York
 ```
+
+兩個工具的規則編輯器用 `sanitizeProtectedTerm` 清除詞條中的保留佔位字元，儲存前就能顯示引擎實際採用的寫法。批次處理時，每批檔案共用一個轉換器。首次建立 `cn → twp` 會平行載入 7 份詞典，載入函式的呼叫次數從 9 次減為 7 次。缺少必要詞典時會回報錯誤，修復後可重試。
 
 ### 從檔案載入（自動）
 
@@ -150,7 +155,7 @@ UMD bundle 的 `Converter` 接受同樣的第二參數，但**不會**自動載�
 ```javascript
 OpenCC.Converter({ from: "cn", to: "tw" }, [["北京", "東京"]])("我去北京"); // 我去東京
 
-// 從遠端檔案載入規則
+// v1.4.7 開發版可讀取工具匯出的保護詞典
 const text = await fetch("/my-protected.txt").then((r) => r.text());
 OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 ```
@@ -175,8 +180,8 @@ OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 | `Converter` | UMD 同步版本；參數同上，`cn2t` / `t2cn` 只接受各自方向 |
 | `ProtectedConverter` | 把硬保護字典套在任意 inner converter 外面 |
 | `parseOpenCCDict` | 解析 OpenCC 格式字典文字為 `[key, value][]` |
-| `parseProtectedDict` | 解析保護詞典文字，保留目標詞中的空格 |
-| `sanitizeProtectedTerm` | 編輯保護規則時清除鍵或譯名中的保留佔位字元，可比較前後值提示使用者 |
+| `parseProtectedDict` | v1.4.7 開發版 · 解析保護詞典文字，保留目標詞中的空格 |
+| `sanitizeProtectedTerm` | v1.4.7 開發版 · 編輯保護規則時清除鍵或譯名中的保留佔位字元，可比較前後值提示使用者 |
 | `CustomConverter` | 單字典快速建構轉換函式（不含 OpenCC 內建字典） |
 | `ConverterFactory` | 多字典分組鏈式轉換的底層 factory |
 | `Trie` | 底層 Trie（`addWord` / `loadDict` / `convert` / `findLongestMatch`） |
@@ -199,11 +204,9 @@ npm 安裝後佔 **6.6 MB**（tarball 2.8 MB）。每個 bundle 同時發未壓�
 
 ## 和其他方案的關係
 
-純 JS 這條路上還有 [`opencc-js`](https://github.com/nk2028/opencc-js)，**這個套件的架構來自它**——`Trie` / `ConverterFactory` / `HTMLConverter` 這些名字、`{ from, to }` 的地區代碼體系、子入口劃分，都沿用它的設計，詞組切分和相容漢字正規化也是先在它那裡看到才知道該做。謹此致謝。同一套 OpenCC 詞典、同樣的轉換語義，**絕大多數輸入兩者結果一致**。
+js-opencc 的 `Trie`、`ConverterFactory`、`HTMLConverter` 和地區代碼沿用了 opencc-js 的設計。兩個套件都支援簡繁轉換和自訂詞典。小說和術語表需要保留指定寫法時，js-opencc 可保護符合規則的片段，直到整個轉換流程結束。[opencc-js 專案](https://github.com/nk2028/opencc-js)
 
-選這個套件的理由只有三條：需要**硬覆蓋**某些詞條（鎖定語義是鏈式自訂轉換器表達不了的）、需要**內建的大陸↔台灣生活詞**（41 條裡 29 條官方鏈條給不出）、或者要**緊跟上游 `master` 詞典**（實測兩邊差 2286 條 / 3.62%）。三條都用不上就不必換。
-
-逐項實測——引擎消融、詞典差異、載入粒度、記憶體、吞吐——都在 [`docs/comparison.md`](./docs/comparison.md)，含可重跑的方法。
+2026-12-06 實測，js-opencc 1.4.6 與 opencc-js 1.4.2 在 16 個共同設定的 568 項 OpenCC 預期輸出中，分別符合 564 項和 559 項。預設 `cn → twp` 下，「坐地铁买盒饭」分別轉為「坐捷運買便當」和「坐地鐵買盒飯」。保護規則、人名和術語的逐項輸出見[比較文件](./docs/comparison.md)。
 
 官方 `opencc` 套件是另一個選擇：Node.js native binding，能用 Jieba 等擴充分詞，但依賴原生編譯（`node-gyp` + `node-addon-api`），純前端專案裡跑不起來。
 
