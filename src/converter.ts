@@ -109,13 +109,13 @@ export function getDictFiles(from: LocaleCode, to: LocaleCode): string[][] {
     const steps = variants2standard[from];
     // Reject unknown locales loudly instead of silently producing a converter
     // that skips the step (which would return partially/un-converted text).
-    if (!steps) throw new Error(`Unknown 'from' locale: ${from}`);
+    if (!Array.isArray(steps)) throw new Error(`Unknown 'from' locale: ${from}`);
     for (const step of steps) if (step.length) groups.push(step);
   }
 
   if (to !== "t") {
     const steps = standard2variants[to];
-    if (!steps) throw new Error(`Unknown 'to' locale: ${to}`);
+    if (!Array.isArray(steps)) throw new Error(`Unknown 'to' locale: ${to}`);
     for (const step of steps) if (step.length) groups.push(step);
   }
 
@@ -215,39 +215,22 @@ export async function createConverter(
 const innerConverterCache = new Map<string, Promise<(input: string) => string>>();
 
 async function buildInnerConverter(from: LocaleCode, to: LocaleCode, phraseDir: PhraseDictDirection): Promise<(input: string) => string> {
-  // Dict module strings ("k1 v1|k2 v2") go straight into the trie —
-  // Trie.loadDict parses that format natively.
-  const loadDict = async (name: string): Promise<string | null> => {
-    const loader = dictLoaders[name];
-    if (!loader) {
-      console.warn(`Dictionary ${name} not found. Run 'npm run sync:opencc' first.`);
-      return null;
-    }
-    return (await loader()).default;
-  };
-
-  // (a) Built-in dictionaries — loaded per conversion-step group from
-  // getDictFiles. Each step is ONE merged trie so the trie's longest-match lets
-  // phrase dictionaries win over single-char dictionaries; running each file as
-  // its own group converts chars first and leaves the phrase dict's simplified
-  // source keys gone (头发→頭發 instead of 頭髮). getDictFiles returns the groups
-  // already shaped correctly — this loop just turns file names into dicts.
-  const dictGroups: DictGroup[] = [];
-  for (const fileGroup of getDictFiles(from, to)) {
-    const group = (await Promise.all(fileGroup.map(loadDict))).filter((d): d is string => d !== null);
-    if (group.length) dictGroups.push(group);
-  }
-
-  // (b) Segmentation dictionary. Cutting the input first keeps a later
-  // conversion step from matching across a word boundary an earlier step set —
-  // without it the regional vocabulary tables over-fire in context
-  // (他优化了 → 他最佳化了 where OpenCC gives 他優化了). Empty for single-step
-  // chains, which then take ConverterFactory's cheaper path.
+  const steps = getDictFiles(from, to);
   const segmentationFiles = segmentationDictsFor(from, to);
-  const segmentation = segmentationFiles.length ? (await Promise.all(segmentationFiles.map(loadDict))).filter((d): d is string => d !== null) : [];
+  const names = new Set([...steps.flat(), ...segmentationFiles]);
+  if (phraseDir) names.add("CNTWPhrases");
 
-  // (c) Build the inner converter chain
-  let convert = ConverterFactoryWithSegmentation(segmentation.length ? segmentation : null, ...dictGroups);
+  // Start all required imports together. Segmentation can reuse dictionaries
+  // from a conversion step. A missing file must reject the entire build so a
+  // partial conversion is never returned to the caller or put in the cache.
+  const entries = await Promise.all(Array.from(names, async (name) => {
+    const loader = dictLoaders[name];
+    if (!loader) throw new Error(`Missing dictionary loader: ${name}`);
+    return [name, (await loader()).default] as const;
+  }));
+  const dictionaries = Object.fromEntries(entries);
+  const dictsFor = (files: string[]) => files.map((name) => dictionaries[name]);
+  let convert = ConverterFactoryWithSegmentation(dictsFor(segmentationFiles), ...steps.map(dictsFor));
 
   // CNTWPhrases used to be unshifted as an ordinary FIRST trie group. That
   // shape had two failure modes, both found by probing every entry in context:
@@ -266,10 +249,8 @@ async function buildInnerConverter(from: LocaleCode, to: LocaleCode, phraseDir: 
   // wraps outermost, so its priority stays above this layer (inner masking
   // passes pre-existing PUA through untouched).
   if (phraseDir) {
-    const phrases = await loadDict("CNTWPhrases");
-    if (phrases) {
-      convert = ProtectedConverter(phraseDir === "reverse" ? reverseDictString(phrases) : phrases, convert);
-    }
+    const phrases = dictionaries.CNTWPhrases;
+    convert = ProtectedConverter(phraseDir === "reverse" ? reverseDictString(phrases) : phrases, convert);
   }
 
   return convert;

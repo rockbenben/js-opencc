@@ -168,6 +168,8 @@ describe("getDictFiles", () => {
     expect(() => getDictFiles(bad, "t")).toThrow(/Unknown 'from' locale/);
     expect(() => getDictFiles("cn", bad)).toThrow(/Unknown 'to' locale/);
     await expect(createConverter({ from: bad, to: "t" }, [])).rejects.toThrow(/Unknown 'from' locale/);
+    expect(() => getDictFiles("constructor" as LocaleCode, "cn")).toThrow(/Unknown 'from' locale/);
+    expect(() => getDictFiles("cn", "__proto__" as LocaleCode)).toThrow(/Unknown 'to' locale/);
   });
 });
 
