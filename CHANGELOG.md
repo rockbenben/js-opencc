@@ -9,6 +9,7 @@
 ### 新增
 
 - `parseProtectedDict(text)` 读取小说和简繁转换工具导出的保护词典，保留译名中的空格。`parseOpenCCDict(text)` 继续按 OpenCC 约定取首个候选词。
+- `sanitizeProtectedTerm(text)` 让规则编辑器复用转换引擎对保护词条的清理逻辑。
 
 - **小篆对照**：`seal` 成为第 8 个地区代码，对齐上游新增的 `t2seal` / `seal2t` / `s2seal`
   （OpenCC `ef9748b6`，Unicode 18.0 篆書區塊 U+3D000..U+3FC3F，词典来自 UCD `SealSources.txt`

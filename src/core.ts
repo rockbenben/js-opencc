@@ -483,41 +483,11 @@ const PROTECT_PLACEHOLDER_BASE = 0xe000;
 const PROTECT_PLACEHOLDER_END = 0xf8ff;
 
 /**
- * Wrap an inner converter with a protected dictionary layer.
- * Strings matching `protectedDict` are masked with PUA placeholders before
- * inner conversion runs, then restored afterward — guaranteeing the inner
- * dictionaries never see or modify them (hard override).
- *
- * Identical target values reuse the same placeholder char to economize the
- * 6400-slot PUA range; if more than 6400 distinct target values appear, a
- * RangeError is thrown.
- *
- * Safe to nest: each layer scans its input for existing PUA codepoints (from
- * outer layers) and allocates around them. PUA chars from outer layers pass
- * through unchanged.
- *
- * Rules must not contain PUA characters (U+E000..U+F8FF) — throws TypeError at
- * build time. This was documented-but-unenforced for a while: a PUA char inside
- * a rule VALUE can collide with an allocated placeholder and get swapped for a
- * different rule's value at restore time. That failure needs two rules plus a
- * specific allocation order, so it would surface as rare, unreproducible
- * corruption — exactly the kind of bug a constructor throw is cheapest against.
- * (PUA in user INPUT text is fine — the input scan routes around it.)
+ * Remove the converter's reserved placeholders from a protected dictionary
+ * key or replacement. Editors can compare the result with the original to
+ * report a change before saving. Use this on rule fields only.
  */
-/**
- * PUA 字符（U+E000..U+F8FF）是 ProtectedConverter 的内部占位符段，规则里不能有它。
- *
- * 危害不是假设的：规则**值**里的 PUA 可能撞上分配出去的占位符，还原时被换成另一条
- * 规则的值——要两条规则加特定分配顺序才触发，表现为罕见且无法复现的串词。
- *
- * 处理方式是**静默剥掉**，不是抛错。理由：这些字符肉眼不可见，用户看到的规则本来就是
- * 剥掉之后那个样子；而规则常常来自最终用户（粘贴 / 导入 / localStorage 里的历史数据），
- * 抛错等于把库的内部不变式变成每个调用方都要先洗一遍的负担。剥完为空的键值对整条跳过，
- * 与 `Trie.loadDict` 对畸形条目的一贯宽容度一致。
- *
- * 用户**输入文本**里的 PUA 不受影响——那是数据，掩码分配器会绕开它们走。
- */
-function stripPUA(text: string): string {
+export function sanitizeProtectedTerm(text: string): string {
   // 转义写法，不写裸字符——裸 PUA 在多数编辑器里完全不可见。
   return text.replace(/[\uE000-\uF8FF]/g, "");
 }
@@ -532,13 +502,18 @@ function sanitizeRules(protectedDict: DictLike): string[][] {
       : protectedDict;
   const out: string[][] = [];
   for (const entry of entries) {
-    const key = stripPUA(entry[0] ?? "");
-    const value = stripPUA(entry[1] ?? "");
+    const key = sanitizeProtectedTerm(entry[0] ?? "");
+    const value = sanitizeProtectedTerm(entry[1] ?? "");
     if (key && value) out.push([key, value]);
   }
   return out;
 }
 
+/**
+ * Mask matching terms before conversion and restore their replacements afterwards.
+ * Each layer allocates around placeholders already in its input, so layers can
+ * nest. Throws RangeError if the input exhausts the 6400 available placeholders.
+ */
 export function ProtectedConverter(
   protectedDict: DictLike,
   innerConvert: (input: string) => string

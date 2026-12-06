@@ -168,4 +168,5 @@ export {
   Locale, Trie,
 };
 
+export { sanitizeProtectedTerm } from "../core.js";
 export type { ConverterOptions, HTMLConverterOptions, LocaleCode, DictLike, DictGroup };

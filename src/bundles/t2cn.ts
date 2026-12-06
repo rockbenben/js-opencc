@@ -150,4 +150,5 @@ export {
   Trie,
 };
 
+export { sanitizeProtectedTerm } from "../core.js";
 export type { ConverterOptions, HTMLConverterOptions, DictLike, DictGroup };

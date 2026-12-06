@@ -1,5 +1,15 @@
 import { describe, it, expect } from "vitest";
 import { Trie, CustomConverter, ConverterFactory, ProtectedConverter, parseOpenCCDict, reverseDictString } from "../src/core.js";
+import { sanitizeProtectedTerm } from "../src/index.js";
+
+it("lets an editor preview the key and replacement used by ProtectedConverter", () => {
+  const key = "宁\uE000小雨";
+  const replacement = "New\uF8FF York\u{F0000}";
+  expect(sanitizeProtectedTerm(key)).toBe("宁小雨");
+  expect(sanitizeProtectedTerm(replacement)).toBe("New York\u{F0000}");
+  const convert = ProtectedConverter([[key, replacement]], (text) => text);
+  expect(convert(sanitizeProtectedTerm(key))).toBe(sanitizeProtectedTerm(replacement));
+});
 
 describe("Trie", () => {
   it("should add and convert single word", () => {

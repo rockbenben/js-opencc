@@ -20,6 +20,7 @@ export {
   normalizeCompatibilityIdeographs,
   parseOpenCCDict,
   parseProtectedDict,
+  sanitizeProtectedTerm,
   reverseDictString,
 } from "./core.js";
 export type { DictLike, DictGroup } from "./core.js";

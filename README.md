@@ -176,6 +176,7 @@ OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 | `ProtectedConverter` | 把硬保护字典套在任意 inner converter 外面 |
 | `parseOpenCCDict` | 解析 OpenCC 格式字典文本为 `[key, value][]` |
 | `parseProtectedDict` | 解析保护词典文本，保留目标词中的空格 |
+| `sanitizeProtectedTerm` | 编辑保护规则时清除键或译名中的保留占位字符，可比较前后值提示用户 |
 | `CustomConverter` | 单字典快速构造转换函数（不含 OpenCC 内置字典） |
 | `ConverterFactory` | 多字典分组链式转换的底层 factory |
 | `Trie` | 底层 Trie（`addWord` / `loadDict` / `convert` / `findLongestMatch`） |
