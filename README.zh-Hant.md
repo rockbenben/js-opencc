@@ -25,7 +25,7 @@ convert("宁小雨发现了路由器"); // 宁小雨發現了數據分流器
 - **純 JavaScript** —— 無需編譯，瀏覽器 / Node.js / Deno 通用，零執行時相依
 - **人名與術語保護** —— `protectedDict` 在原文中比對詞條，正文轉換完成後再放回指定寫法。上例中的「发现」正常轉為「發現」，術語中的「數據」也保留了指定字形。
 - **直接同步 OpenCC 官方字典** —— 上游漂移會中止同步，不靜默產出錯誤結果
-- **對齊 OpenCC 官方用例** —— 19 個 config、583 條期望全量比對，隨字典同步重新整理
+- **對齊 OpenCC 官方用例** —— 19 個設定、684 項預期輸出逐項比對，隨詞典同步更新
 - **按方向載入** —— ESM 主入口只載入目前轉換方向需要的詞典。
 - **TypeScript 原生支援 · UMD + ESM** —— 完整型別定義，CDN 與現代模組系統通用
 
@@ -128,7 +128,7 @@ keep("头发和发现"); // 头发和發現 —— 只有「发现」被轉了
 - 同一個鍵有多條規則：後寫覆蓋前寫
 - 規則裡的 **PUA 字元** U+E000..U+F8FF（內部佔位符段）會被靜默剝掉，剝完為空的條目整條跳過。規則來自終端使用者（貼上 / 匯入 / localStorage 裡的歷史資料）時不必自己先洗
 
-### v1.4.7 開發版：在小說處理和簡繁轉換工具中重複使用規則
+### 在小說處理和簡繁轉換工具中重複使用規則
 
 小說處理和簡繁轉換工具匯出的 TXT 每行儲存一條規則，定位字元右側是完整譯名。用 `parseProtectedDict` 讀取這類檔案，英文譯名中的空格會保留。讀取 OpenCC 上游詞典時用 `parseOpenCCDict`，它按空白分隔候選詞並取第一項。
 
@@ -155,7 +155,7 @@ UMD bundle 的 `Converter` 接受同樣的第二參數，但**不會**自動載�
 ```javascript
 OpenCC.Converter({ from: "cn", to: "tw" }, [["北京", "東京"]])("我去北京"); // 我去東京
 
-// v1.4.7 開發版可讀取工具匯出的保護詞典
+// v1.4.7 起可讀取工具匯出的保護詞典
 const text = await fetch("/my-protected.txt").then((r) => r.text());
 OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 ```
@@ -180,8 +180,8 @@ OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 | `Converter` | UMD 同步版本；參數同上，`cn2t` / `t2cn` 只接受各自方向 |
 | `ProtectedConverter` | 把硬保護字典套在任意 inner converter 外面 |
 | `parseOpenCCDict` | 解析 OpenCC 格式字典文字為 `[key, value][]` |
-| `parseProtectedDict` | v1.4.7 開發版 · 解析保護詞典文字，保留目標詞中的空格 |
-| `sanitizeProtectedTerm` | v1.4.7 開發版 · 編輯保護規則時清除鍵或譯名中的保留佔位字元，可比較前後值提示使用者 |
+| `parseProtectedDict` | v1.4.7 · 解析保護詞典文字，保留目標詞中的空格 |
+| `sanitizeProtectedTerm` | v1.4.7 · 編輯保護規則時清除鍵或譯名中的保留佔位字元，可比較前後值提示使用者 |
 | `CustomConverter` | 單字典快速建構轉換函式（不含 OpenCC 內建字典） |
 | `ConverterFactory` | 多字典分組鏈式轉換的底層 factory |
 | `Trie` | 底層 Trie（`addWord` / `loadDict` / `convert` / `findLongestMatch`） |

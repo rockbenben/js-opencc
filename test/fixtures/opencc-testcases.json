@@ -785,7 +785,7 @@
       "id": "variants_tw_s2twp",
       "input": "社區 所罗门群岛 复选框 复选按钮",
       "expected": {
-        "s2twp": "社群 索羅門群島 核取方塊 核取按鈕",
+        "s2twp": "社區 索羅門群島 核取方塊 核取按鈕",
         "s2tw": "社區 所羅門群島 複選框 複選按鈕",
         "s2t": "社區 所羅門羣島 複選框 複選按鈕"
       }
@@ -1713,6 +1713,16 @@
       }
     },
     {
+      "id": "BYVoid_OpenCC_Issue_1517_qian_fu",
+      "input": "乾符",
+      "expected": {
+        "t2s": "乾符",
+        "hk2s": "乾符",
+        "tw2s": "乾符",
+        "tw2sp": "乾符"
+      }
+    },
+    {
       "id": "t2s_huai_and_pi_phrases",
       "input": "破坏 身坏命终 一坏 製坏 坏布 麪坏兒",
       "expected": {
@@ -2153,6 +2163,373 @@
       "input": "祕書 祕書長",
       "expected": {
         "t2tw": "祕書 祕書長"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1505_hk_tv_names",
+      "input": "阳光卫视 凤凰卫视 凤凰台",
+      "expected": {
+        "s2hk": "陽光衛視 鳳凰衛視 鳳凰臺"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_zhichi_not_generic_s2twp",
+      "input": "支持候选人 支持政策 我支持你 财政支持 支持率 支持向量机 技术支持 客户支持 后勤支持 支持多平台",
+      "expected": {
+        "s2twp": "支持候選人 支持政策 我支持你 財政支持 支持率 支持向量機 技術支援 客戶支援 後勤支援 支援多平臺"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_zhichi_tw2sp",
+      "input": "支持候選人 技術支援 客戶支援 後勤支援 支援多平臺",
+      "expected": {
+        "tw2sp": "支持候选人 技术支持 客户支持 后勤支持 支持多平台"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_zhixing_not_generic_tw2sp",
+      "input": "強制執行 執行判決 執行任務 執行力 政策執行 執行委員會 執行長 執行緒 執行檔",
+      "expected": {
+        "tw2sp": "强制执行 执行判决 执行任务 执行力 政策执行 执行委员会 首席执行官 线程 可执行文件"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_zhixing_s2twp",
+      "input": "运行程序 首席执行官 可执行文件 线程 强制执行 执行判决 执行任务 执行力 政策执行 执行委员会",
+      "expected": {
+        "s2twp": "執行程式 執行長 執行檔 執行緒 強制執行 執行判決 執行任務 執行力 政策執行 執行委員會"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_gaoji_not_generic_s2twp",
+      "input": "高级中学 高级餐厅 高级住宅 高级会员 高级设置 高级选项 高级语言 高级搜索",
+      "expected": {
+        "s2twp": "高級中學 高級餐廳 高級住宅 高級會員 進階設定 進階選項 高階語言 進階搜尋"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_gaoji_tw2sp",
+      "input": "高級中學 高階語言 進階搜尋 進階設定",
+      "expected": {
+        "tw2sp": "高级中学 高级语言 高级搜索 高级设置"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_shequ_not_generic_s2twp",
+      "input": "社区医院 住宅社区 社区服务 社区大学 社区发展协会 开源社区 网络社区 在线社区",
+      "expected": {
+        "s2twp": "社區醫院 住宅社區 社區服務 社區大學 社區發展協會 開源社群 網路社群 線上社群"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_shequ_tw2sp",
+      "input": "社區大學 社區發展協會 開源社群 網路社群 線上社群",
+      "expected": {
+        "tw2sp": "社区大学 社区发展协会 开源社区 网络社区 在线社区"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_chengxu_not_generic_s2twp",
+      "input": "法律程序 申请程序 审批程序 应用程序 小程序 程序设计 程序代码 计算机程序 驱动程序 写程序",
+      "expected": {
+        "s2twp": "法律程序 申請程序 審批程序 應用程式 小程式 程式設計 程式碼 電腦程式 驅動程式 寫程式"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_chengxu_tw2sp",
+      "input": "法律程序 申請程序 應用程式 寫程式 電腦程式",
+      "expected": {
+        "tw2sp": "法律程序 申请程序 应用程序 写程序 计算机程序"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_jincheng_not_generic_s2twp",
+      "input": "历史进程 和平进程 进程间通信 子进程 守护进程 后台进程 进程管理",
+      "expected": {
+        "s2twp": "歷史進程 和平進程 行程間通訊 子行程 常駐程式 背景處理程序 行程管理"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1313_xingcheng_tw2sp",
+      "input": "旅遊行程 行程表 行程間通訊 子行程 常駐程式",
+      "expected": {
+        "tw2sp": "旅游行程 行程表 进程间通信 子进程 守护进程"
+      }
+    },
+    {
+      "id": "era_names_qian_t2s",
+      "input": "乾亨 乾化元年 乾化年間 後梁乾化 乾定 乾寧 乾封 乾德 乾明 乾祐 乾符 乾統 乾興 乾元 乾道 乾隆",
+      "expected": {
+        "t2s": "乾亨 乾化元年 乾化年间 后梁乾化 乾定 乾宁 乾封 乾德 乾明 乾祐 乾符 乾统 乾兴 乾元 乾道 乾隆",
+        "hk2s": "乾亨 乾化元年 乾化年间 后梁乾化 乾定 乾宁 乾封 乾德 乾明 乾祐 乾符 乾统 乾兴 乾元 乾道 乾隆",
+        "tw2s": "乾亨 乾化元年 乾化年间 后梁乾化 乾定 乾宁 乾封 乾德 乾明 乾祐 乾符 乾统 乾兴 乾元 乾道 乾隆"
+      }
+    },
+    {
+      "id": "era_names_qian_s2t",
+      "input": "乾亨 乾化 乾定 乾宁 乾封 乾德 乾明 乾祐 乾符 乾统 乾兴 乾元 乾道 乾隆",
+      "expected": {
+        "s2t": "乾亨 乾化 乾定 乾寧 乾封 乾德 乾明 乾祐 乾符 乾統 乾興 乾元 乾道 乾隆",
+        "s2hk": "乾亨 乾化 乾定 乾寧 乾封 乾德 乾明 乾祐 乾符 乾統 乾興 乾元 乾道 乾隆",
+        "s2tw": "乾亨 乾化 乾定 乾寧 乾封 乾德 乾明 乾祐 乾符 乾統 乾興 乾元 乾道 乾隆"
+      }
+    },
+    {
+      "id": "era_names_li_zheng_s2t",
+      "input": "征和 应历元年 应历十九年 辽应历 圣历元年 武周圣历 万历 永历 大历",
+      "expected": {
+        "s2t": "征和 應曆元年 應曆十九年 遼應曆 聖曆元年 武周聖曆 萬曆 永曆 大曆",
+        "s2hk": "征和 應曆元年 應曆十九年 遼應曆 聖曆元年 武周聖曆 萬曆 永曆 大曆",
+        "s2tw": "征和 應曆元年 應曆十九年 遼應曆 聖曆元年 武周聖曆 萬曆 永曆 大曆"
+      }
+    },
+    {
+      "id": "era_names_no_collateral_damage",
+      "input": "相应历史 神圣历史 污泥干化",
+      "expected": {
+        "s2t": "相應歷史 神聖歷史 污泥乾化"
+      }
+    },
+    {
+      "id": "era_names_drying_t2s",
+      "input": "污泥乾化",
+      "expected": {
+        "t2s": "污泥干化"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1523_unlisted_shu_word_boundaries",
+      "input": "这种秘术忽然失效了。雕版术忽然失传了。缝合术忽然中断。消融术忽然中止。",
+      "expected": {
+        "s2t": "這種祕術忽然失效了。雕版術忽然失傳了。縫合術忽然中斷。消融術忽然中止。",
+        "s2tw": "這種祕術忽然失效了。雕版術忽然失傳了。縫合術忽然中斷。消融術忽然中止。",
+        "s2twp": "這種祕術忽然失效了。雕版術忽然失傳了。縫合術忽然中斷。消融術忽然中止。",
+        "s2hk": "這種秘術忽然失效了。雕版術忽然失傳了。縫合術忽然中斷。消融術忽然中止。",
+        "s2hkp": "這種秘術忽然失效了。雕版術忽然失傳了。縫合術忽然中斷。消融術忽然中止。"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1523_standalone_shu_before_adverbs",
+      "input": "此术忽然失传。这种术忽然失效了。此术忽而奏效。",
+      "expected": {
+        "s2t": "此術忽然失傳。這種術忽然失效了。此術忽而奏效。",
+        "s2tw": "此術忽然失傳。這種術忽然失效了。此術忽而奏效。",
+        "s2twp": "此術忽然失傳。這種術忽然失效了。此術忽而奏效。",
+        "s2hk": "此術忽然失傳。這種術忽然失效了。此術忽而奏效。",
+        "s2hkp": "此術忽然失傳。這種術忽然失效了。此術忽而奏效。"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1523_standalone_shu_before_verbs",
+      "input": "不能把这种术忽略掉。我们不能把这门术忽视掉。",
+      "expected": {
+        "s2t": "不能把這種術忽略掉。我們不能把這門術忽視掉。",
+        "s2tw": "不能把這種術忽略掉。我們不能把這門術忽視掉。",
+        "s2twp": "不能把這種術忽略掉。我們不能把這門術忽視掉。",
+        "s2hk": "不能把這種術忽略掉。我們不能把這門術忽視掉。",
+        "s2hkp": "不能把這種術忽略掉。我們不能把這門術忽視掉。"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1530_gan_liao_and_bu_zhun",
+      "input": "我们干聊了一晚上。不准动！不准走！说不准。",
+      "expected": {
+        "s2t": "我們乾聊了一晚上。不准動！不准走！說不準。",
+        "s2tw": "我們乾聊了一晚上。不准動！不准走！說不準。",
+        "s2twp": "我們乾聊了一晚上。不准動！不准走！說不準。",
+        "s2hk": "我們乾聊了一晚上。不准動！不准走！説不準。"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1530_taiwan_zhang_for_accounts",
+      "input": "这个月的账单、你的账号和账户余额",
+      "expected": {
+        "s2t": "這個月的賬單、你的賬號和賬戶餘額",
+        "s2tw": "這個月的賬單、你的賬號和賬戶餘額",
+        "s2twp": "這個月的帳單、你的帳號和帳戶餘額"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1530_taiwan_zhang_one_way_tw2sp",
+      "input": "帳單 帳戶 帳號 賬單 賬戶 賬號",
+      "expected": {
+        "tw2sp": "帐单 帐户 帐号 账单 账户 账号"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1530_new_candidates_keep_defaults",
+      "input": "她扎着马尾，卡里没钱",
+      "expected": {
+        "s2t": "她扎着馬尾，卡里沒錢",
+        "s2tw": "她扎著馬尾，卡里沒錢",
+        "s2twp": "她扎著馬尾，卡里沒錢",
+        "s2hk": "她扎着馬尾，卡里沒錢"
+      }
+    },
+    {
+      "id": "haokunnan_not_haokun_s2tw",
+      "input": "好困难 好困 我好困难",
+      "expected": {
+        "s2tw": "好困難 好睏 我好困難"
+      }
+    },
+    {
+      "id": "haokunnan_tw2s",
+      "input": "好困難 好睏",
+      "expected": {
+        "tw2s": "好困难 好困"
+      }
+    },
+    {
+      "id": "haokunhuo_not_haokun",
+      "input": "好困惑 好困 我好困惑",
+      "expected": {
+        "s2t": "好困惑 好睏 我好困惑",
+        "s2tw": "好困惑 好睏 我好困惑"
+      }
+    },
+    {
+      "id": "ebola_regional_s2x",
+      "input": "埃博拉病毒在西非爆发，埃博拉出血热疫情严重",
+      "expected": {
+        "s2t": "埃博拉病毒在西非爆發，埃博拉出血熱疫情嚴重",
+        "s2tw": "埃博拉病毒在西非爆發，埃博拉出血熱疫情嚴重",
+        "s2hk": "埃博拉病毒在西非爆發，埃博拉出血熱疫情嚴重",
+        "s2twp": "伊波拉病毒在西非爆發，伊波拉出血熱疫情嚴重",
+        "s2hkp": "伊波拉病毒在西非爆發，伊波拉出血熱疫情嚴重"
+      }
+    },
+    {
+      "id": "ebola_regional_x2sp",
+      "input": "伊波拉病毒在西非爆發，伊波拉出血熱疫情嚴重",
+      "expected": {
+        "tw2sp": "埃博拉病毒在西非爆发，埃博拉出血热疫情严重",
+        "hk2sp": "埃博拉病毒在西非爆发，埃博拉出血热疫情严重",
+        "tw2s": "伊波拉病毒在西非爆发，伊波拉出血热疫情严重",
+        "hk2s": "伊波拉病毒在西非爆发，伊波拉出血热疫情严重"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_plant_leng",
+      "input": "菠棱菜 波棱菜",
+      "expected": {
+        "s2t": "菠稜菜 波稜菜",
+        "s2tw": "菠稜菜 波稜菜",
+        "s2twp": "菠稜菜 波稜菜",
+        "s2hk": "菠稜菜 波稜菜"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_tw_keep_leng_s2x",
+      "input": "焦棱 扑棱 刺棱 棱登 棱角",
+      "expected": {
+        "s2tw": "焦棱 撲棱 刺棱 棱登 稜角",
+        "s2twp": "焦棱 撲棱 刺棱 棱登 稜角"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_tw_keep_leng_t2tw",
+      "input": "焦棱 撲棱 刺棱 棱登 棱角",
+      "expected": {
+        "t2tw": "焦棱 撲棱 刺棱 棱登 稜角"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_tw_keep_leng_longer_words_s2x",
+      "input": "扑棱棱 棱等登 威风棱棱",
+      "expected": {
+        "s2tw": "撲棱棱 棱等登 威風稜稜",
+        "s2twp": "撲棱棱 棱等登 威風稜稜"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_tw_keep_leng_longer_words_t2tw",
+      "input": "撲棱棱 棱等登 威風棱棱",
+      "expected": {
+        "t2tw": "撲棱棱 棱等登 威風稜稜"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1252_plant_leng_x2t",
+      "input": "菠稜菜 波稜菜",
+      "expected": {
+        "tw2t": "菠稜菜 波稜菜",
+        "hk2t": "菠稜菜 波稜菜"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_587_wanfa",
+      "input": "挽发 绾发",
+      "expected": {
+        "s2t": "挽髮 綰髮",
+        "s2tw": "挽髮 綰髮",
+        "s2twp": "挽髮 綰髮",
+        "s2hk": "挽髮 綰髮"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_591_earthly_branch_chou",
+      "input": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很丑 丑闻",
+      "expected": {
+        "s2t": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很醜 醜聞",
+        "s2tw": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很醜 醜聞",
+        "s2twp": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很醜 醜聞",
+        "s2hk": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很醜 醜聞",
+        "s2hkp": "子丑寅卯 乙丑 丁丑 己丑 辛丑 癸丑 他很醜 醜聞"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_s2twp_keep_yunsuanzi",
+      "input": "位元運算子 比较运算子与算子 运算符 操作符 运算子 操作数",
+      "expected": {
+        "s2twp": "位元運算子 比較運算子與運算子 運算子 運算子 運算子 運算元"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_tw2sp_yunsuanzi_yunsuanyuan",
+      "input": "運算子 運算元",
+      "expected": {
+        "tw2sp": "操作符 操作数"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_s2twp_no_doubled_chars_after_shorter_tw_phrase",
+      "input": "用户名称 真实模式 脑梗塞 用户名 实模式 脑梗",
+      "expected": {
+        "s2twp": "使用者名稱 真實模式 腦梗塞 使用者名稱 真實模式 腦梗塞"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1539_hk_shenme_s2x",
+      "input": "什么 为什么 干什么 没什么 什锦 这是什么东西？",
+      "expected": {
+        "s2t": "什麼 爲什麼 幹什麼 沒什麼 什錦 這是什麼東西？",
+        "s2tw": "什麼 為什麼 幹什麼 沒什麼 什錦 這是什麼東西？",
+        "s2twp": "什麼 為什麼 幹什麼 沒什麼 什錦 這是什麼東西？",
+        "s2hk": "什麼 為什麼 幹什麼 沒什麼 什錦 這是什麼東西？",
+        "s2hkp": "甚麼 為甚麼 幹甚麼 沒甚麼 什錦 這是甚麼東西？"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_Issue_1539_hk_shenme_x2s",
+      "input": "甚麼 為甚麼 什麼",
+      "expected": {
+        "hk2sp": "什么 为什么 什么",
+        "hk2s": "甚么 为甚么 什么"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_s2twp_shorter_tw_phrase_inside_longer_word",
+      "input": "现实模式 写实模式 务实模式 纪实模式 诚实模式 充实模式 虚实模式 用户名单 用户名下 用户名义 用户名额 用户名字 用户名录 用户名片 实模式 真实模式 用户名 用户名称",
+      "expected": {
+        "s2twp": "現實模式 寫實模式 務實模式 紀實模式 誠實模式 充實模式 虛實模式 使用者名單 使用者名下 使用者名義 使用者名額 使用者名字 使用者名錄 使用者名片 真實模式 真實模式 使用者名稱 使用者名稱"
+      }
+    },
+    {
+      "id": "BYVoid_OpenCC_tw2sp_shorter_tw_phrase_inside_longer_word",
+      "input": "現實模式 寫實模式 使用者名單 使用者名下 真實模式 使用者名稱",
+      "expected": {
+        "tw2sp": "现实模式 写实模式 用户名单 用户名下 实模式 用户名"
       }
     }
   ]
