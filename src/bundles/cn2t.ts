@@ -3,7 +3,7 @@
  * Smaller bundle size for one-way conversion
  */
 
-import { Trie, ConverterFactory, ConverterFactoryWithSegmentation, CustomConverter, ProtectedConverter, parseOpenCCDict, DictLike, normalizeCompatibilityIdeographs } from "../core.js";
+import { Trie, ConverterFactory, ConverterFactoryWithSegmentation, CustomConverter, ProtectedConverter, parseOpenCCDict, parseProtectedDict, DictLike, normalizeCompatibilityIdeographs } from "../core.js";
 import { HTMLConverter, HTMLConverterOptions } from "../html-converter.js";
 import { standard2variants, phraseDictDirection, segmentationDictsFor } from "../presets.js";
 
@@ -158,6 +158,7 @@ export {
   ProtectedConverter,
   normalizeCompatibilityIdeographs,
   parseOpenCCDict,
+  parseProtectedDict,
   HTMLConverter,
   Trie,
 };

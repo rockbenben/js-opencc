@@ -3,8 +3,29 @@ import { createConverter, getDictFiles } from "../src/converter.js";
 import type { LocaleCode } from "../src/converter.js";
 import { dictLoaders } from "../src/dict/index.js";
 import { allDictFiles } from "../src/presets.js";
+import { parseProtectedDict } from "../src/index.js";
 
 describe("createConverter", () => {
+  it("applies a protected dictionary exported by the web tools", async () => {
+    const file = [
+      "\uFEFF# js-opencc protected dictionary (s2t direction)",
+      "",
+      "纽约\tNew York",
+      "宁小雨\t宁小雨",
+      "Project A\t项目 A",
+      "代号   Code  Name",
+      "\tmissing key",
+      "missing value\t",
+    ].join("\r\n");
+    const rules = parseProtectedDict(file);
+    expect(rules).toEqual([
+      ["纽约", "New York"], ["宁小雨", "宁小雨"],
+      ["Project A", "项目 A"], ["代号", "Code  Name"],
+    ]);
+    const convert = await createConverter({ from: "cn", to: "tw" }, rules);
+    expect(convert("宁小雨发现纽约的Project A代号")).toBe("宁小雨發現New York的项目 ACode  Name");
+  });
+
   it("should convert cn to tw", async () => {
     const convert = await createConverter({ from: "cn", to: "tw" });
 

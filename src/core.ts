@@ -608,19 +608,36 @@ export function reverseDictString(data: string): string[][] {
  * @returns Array of `[key, value]` pairs ready to pass to `protectedDict`
  */
 export function parseOpenCCDict(text: string): string[][] {
-  const entries: string[][] = [];
+  return parseDictionaryText(text, "opencc");
+}
+
+/**
+ * Parse a protected dictionary exported by a rule editor. Each row has a
+ * source and a literal replacement separated by a tab. Spaces inside either
+ * field are significant. Without a tab, the first whitespace run separates
+ * the source from the replacement. Blank lines and # comments are ignored.
+ */
+export function parseProtectedDict(text: string): [string, string][] {
+  return parseDictionaryText(text, "protected");
+}
+
+function parseDictionaryText(text: string, format: "opencc" | "protected"): [string, string][] {
+  const entries: [string, string][] = [];
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (line === "" || line.startsWith("#")) continue;
     // Use the first tab as separator. Some OpenCC files use multiple spaces
     // rather than tabs in edge cases — accept either by treating runs of
     // whitespace as the separator after locating the first non-whitespace token.
-    const tabIdx = line.indexOf("\t");
+    // For editor TSV, a leading/trailing tab denotes an empty field. Keep
+    // it until the row has been split, even when the other field has spaces.
+    const row = format === "protected" ? rawLine : line;
+    const tabIdx = row.indexOf("\t");
     let key: string;
     let valueField: string;
     if (tabIdx >= 0) {
-      key = line.slice(0, tabIdx).trim();
-      valueField = line.slice(tabIdx + 1).trim();
+      key = row.slice(0, tabIdx).trim();
+      valueField = row.slice(tabIdx + 1).trim();
     } else {
       // Fallback: split on first whitespace run
       const m = line.match(/^(\S+)\s+(.+)$/);
@@ -629,9 +646,7 @@ export function parseOpenCCDict(text: string): string[][] {
       valueField = m[2];
     }
     if (!key || !valueField) continue;
-    // First space-separated value wins (OpenCC convention for ambiguous keys).
-    const value = valueField.split(/\s+/)[0];
-    if (!value) continue;
+    const value = format === "protected" ? valueField : valueField.split(/\s+/, 1)[0];
     entries.push([key, value]);
   }
   return entries;

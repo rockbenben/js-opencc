@@ -2,7 +2,7 @@
  * Full bundle - includes all locales and converters
  */
 
-import { Trie, ConverterFactory, ConverterFactoryWithSegmentation, CustomConverter, ProtectedConverter, parseOpenCCDict, reverseDictString, DictLike, normalizeCompatibilityIdeographs } from "../core.js";
+import { Trie, ConverterFactory, ConverterFactoryWithSegmentation, CustomConverter, ProtectedConverter, parseOpenCCDict, parseProtectedDict, reverseDictString, DictLike, normalizeCompatibilityIdeographs } from "../core.js";
 import { HTMLConverter, HTMLConverterOptions } from "../html-converter.js";
 import { variants2standard, standard2variants, phraseDictDirection, segmentationDictsFor, LocaleCode } from "../presets.js";
 
@@ -163,6 +163,7 @@ export {
   ProtectedConverter,
   normalizeCompatibilityIdeographs,
   parseOpenCCDict,
+  parseProtectedDict,
   HTMLConverter,
   Locale, Trie,
 };

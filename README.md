@@ -125,6 +125,18 @@ keep("头发和发现"); // 头发和發現 —— 只有「发现」被转了
 - 同一个键有多条规则：后写覆盖前写
 - 规则里的 **PUA 字符** U+E000..U+F8FF（内部占位符段）会被静默剥掉，剥完为空的条目整条跳过。规则来自最终用户（粘贴 / 导入 / localStorage 里的历史数据）时不必自己先洗
 
+### 使用工具导出的保护词典
+
+小说处理和简繁转换工具导出的 TXT 每行保存一条规则，制表符右侧是完整译名。用 `parseProtectedDict` 读取这类文件，英文译名里的空格会保留。读取 OpenCC 上游词典时用 `parseOpenCCDict`，它按空白分隔候选词并取第一项。
+
+```typescript
+import { createConverter, parseProtectedDict } from "js-opencc";
+
+const rules = parseProtectedDict("纽约\tNew York\n宁小雨\t宁小雨");
+const convert = await createConverter({ from: "cn", to: "tw" }, rules);
+convert("宁小雨发现纽约"); // 宁小雨發現New York
+```
+
 ### 从文件加载（自动）
 
 包内自带模板 [`data/custom/ProtectedDict.txt`](./data/custom/ProtectedDict.txt)，在不传第二参数时**自动加载并应用**——直接编辑该文件即可。格式与 OpenCC 上游字典一致：每行 `key<TAB>value`，`#` 开头为注释。出厂状态下所有规则都被注释掉。
@@ -140,7 +152,7 @@ OpenCC.Converter({ from: "cn", to: "tw" }, [["北京", "東京"]])("我去北京
 
 // 从远端文件加载规则
 const text = await fetch("/my-protected.txt").then((r) => r.text());
-OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseOpenCCDict(text));
+OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseProtectedDict(text));
 ```
 
 ### `CNTWPhrases`：`twp` 模式内置词汇层
@@ -163,6 +175,7 @@ OpenCC.Converter({ from: "cn", to: "tw" }, OpenCC.parseOpenCCDict(text));
 | `Converter` | UMD 同步版本；参数同上，`cn2t` / `t2cn` 只接受各自方向 |
 | `ProtectedConverter` | 把硬保护字典套在任意 inner converter 外面 |
 | `parseOpenCCDict` | 解析 OpenCC 格式字典文本为 `[key, value][]` |
+| `parseProtectedDict` | 解析保护词典文本，保留目标词中的空格 |
 | `CustomConverter` | 单字典快速构造转换函数（不含 OpenCC 内置字典） |
 | `ConverterFactory` | 多字典分组链式转换的底层 factory |
 | `Trie` | 底层 Trie（`addWord` / `loadDict` / `convert` / `findLongestMatch`） |
